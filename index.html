@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div class="brand">
+            <div class="weather-logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+            </div>
+
+            <div>
+                <h1>WEATHER</h1>
+                <p>Rain, wind, UV, swell, snow & pressure on WeatherRadar</p>
+            </div>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search city...">
+
+            <button id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="dashboard">
+
+
+        
+        <section class="today-bar">
+
+            <div class="today-info">
+
+                <span>Today</span>
+
+                <div class="today-icon">
+                    <i id="mainWeatherIcon" class="fa-solid fa-cloud-sun"></i>
+                </div>
+
+                <span id="weatherDescription">Loading...</span>
+
+                <strong id="topTemperature">--° / --°</strong>
+
+            </div>
+
+
+            <div class="pressure-box">
+
+                <span>Pressure</span>
+
+                <strong id="pressureValue">----</strong>
+
+                <small>hPa</small>
+
+                <i class="fa-solid fa-gauge-high"></i>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+
+            <div class="left-column">
+
+
+                <div class="glass-card chart-card">
+
+                    <div class="card-title">
+
+                        <div>
+                            <h3>Temperature</h3>
+                            <span id="locationName">Your Location</span>
+                        </div>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas id="temperatureChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Hourly Forecast -->
+
+                <div class="glass-card hourly-card">
+
+                    <div class="card-title">
+
+                        <h3>Hourly Forecast</h3>
+
+                        <button class="more-btn">
+                            More <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="hourly-list" id="hourlyForecast">
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="middle-column">
+
+
+
+                <div class="glass-card mini-card">
+
+                    <div class="mini-title">
+                        <span>Wind Speed</span>
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+
+                    <div class="mini-content">
+
+                        <strong id="windSpeed">--</strong>
+
+                        <span>m/s</span>
+
+                        <div class="wind-circle">
+
+                            <i class="fa-solid fa-location-arrow"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass-card mini-card">
+
+                    <div class="mini-title">
+                        <span>Feels like</span>
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+
+                    <div class="mini-content">
+
+                        <strong id="feelsLike">--°</strong>
+
+                        <div class="temperature-circle">
+
+                            <i class="fa-solid fa-temperature-three-quarters"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass-card mini-card">
+
+                    <div class="mini-title">
+                        <span>Visibility</span>
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+
+                    <div class="mini-content">
+
+                        <strong id="visibility">--</strong>
+
+                        <span>km</span>
+
+                        <div class="visibility-circle">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="glass-card mini-card">
+
+                    <div class="mini-title">
+                        <span>Precipitation</span>
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+
+                    <div class="mini-content">
+
+                        <strong id="precipitation">--</strong>
+
+                        <span>mm</span>
+
+                        <div class="rain-circle">
+
+                            <i class="fa-solid fa-cloud-rain"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+                <div class="glass-card widgets-card">
+
+                    <div class="card-title">
+
+                        <h3>Widget</h3>
+
+                        <button class="more-btn">
+                            More <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="widget-grid">
+
+                        <div class="small-widget widget-clock">
+
+                            <div class="widget-time">
+
+                                <span id="widgetHour">09</span>
+                                <b>:</b>
+                                <span id="widgetMinute">45</span>
+
+                            </div>
+
+                            <div class="widget-bottom">
+
+                                <i class="fa-solid fa-sun"></i>
+
+                                <span id="widgetTemp">--°</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="small-widget widget-weather">
+
+                            <div>
+
+                                <strong id="widgetWeatherTemp">--°</strong>
+
+                                <span id="widgetWeatherText">Weather</span>
+
+                            </div>
+
+                            <i id="widgetIcon" class="fa-solid fa-cloud-sun"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+
+                <div class="glass-card air-card">
+
+                    <div class="card-title">
+
+                        <h3>Air Quality Index</h3>
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                    </div>
+
+
+                    <div class="air-content">
+
+                        <div class="aqi-circle">
+
+                            <strong id="aqiValue">--</strong>
+
+                            <span>AQI</span>
+
+                        </div>
+
+
+                        <div class="aqi-text">
+
+                            <strong id="aqiStatus">Loading</strong>
+
+                            <p id="aqiDescription">
+                                Air quality information will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pollution-bars">
+
+                        <div>
+                            <span>PM2.5</span>
+                            <b id="pm25">--</b>
+                        </div>
+
+                        <div>
+                            <span>PM10</span>
+                            <b id="pm10">--</b>
+                        </div>
+
+                        <div>
+                            <span>NO₂</span>
+                            <b id="no2">--</b>
+                        </div>
+
+                        <div>
+                            <span>SO₂</span>
+                            <b id="so2">--</b>
+                        </div>
+
+                        <div>
+                            <span>CO</span>
+                            <b id="co">--</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass-card radar-card">
+
+                    <div class="card-title">
+
+                        <h3>Radar</h3>
+
+                        <button class="radar-btn">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="radar-map">
+
+                        <div class="map-grid"></div>
+
+                        <div class="radar-cloud cloud-one"></div>
+
+                        <div class="radar-cloud cloud-two"></div>
+
+                        <div class="radar-cloud cloud-three"></div>
+
+                        <div class="radar-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span id="radarLocation">Location</span>
+                        </div>
+
+
+                        <div class="radar-controls">
+
+                            <button>
+                                <i class="fa-solid fa-layer-group"></i>
+                            </button>
+
+                            <button>
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </button>
+
+                            <button>
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="loading-screen" id="loadingScreen">
+
+        <div class="loader"></div>
+
+        <p>Loading weather...</p>
+
+    </div>
+
+
+    <script src="weather.js"></script>
+
+</body>
+
+</html>
