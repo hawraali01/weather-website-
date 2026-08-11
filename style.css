@@ -1,11 +1,3 @@
-/* =====================================================
-   WEATHER WEBSITE
-   DARK PLUM + PERIWINKLE
-===================================================== */
-
-
-/* ================= VARIABLES ================= */
-
 :root {
 
     --dark-plum: #4F0C28;
@@ -26,9 +18,6 @@
 
     --shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
-
-
-/* ================= RESET ================= */
 
 * {
     margin: 0;
@@ -67,9 +56,6 @@ body {
 
     overflow-x: hidden;
 }
-
-
-/* ================= HEADER ================= */
 
 .top-header {
 
@@ -137,9 +123,6 @@ body {
 
     font-size: 13px;
 }
-
-
-/* ================= SEARCH ================= */
 
 .search-box {
 
@@ -216,9 +199,6 @@ body {
     transform: scale(1.05);
 }
 
-
-/* ================= MAIN ================= */
-
 .dashboard {
 
     width: min(1450px, 94%);
@@ -228,8 +208,6 @@ body {
     padding-bottom: 50px;
 }
 
-
-/* ================= TODAY BAR ================= */
 
 .today-bar {
 
@@ -360,9 +338,6 @@ body {
     color: var(--periwinkle);
 }
 
-
-/* ================= GRID ================= */
-
 .dashboard-grid {
 
     display: grid;
@@ -384,9 +359,6 @@ body {
     gap: 18px;
 }
 
-
-/* ================= GLASS CARD ================= */
-
 .glass-card {
 
     border-radius: 20px;
@@ -406,9 +378,6 @@ body {
 
     overflow: hidden;
 }
-
-
-/* ================= CARD TITLE ================= */
 
 .card-title {
 
@@ -465,9 +434,6 @@ body {
     font-size: 11px;
 }
 
-
-/* ================= CHART ================= */
-
 .chart-card {
 
     min-height: 310px;
@@ -488,9 +454,6 @@ body {
 
     height: 100% !important;
 }
-
-
-/* ================= HOURLY ================= */
 
 .hourly-card {
 
@@ -575,9 +538,6 @@ body {
     color: var(--cyan);
 }
 
-
-/* ================= MINI CARDS ================= */
-
 .middle-column {
 
     grid-template-columns: 1fr 1fr;
@@ -639,9 +599,6 @@ body {
     color: rgba(255,255,255,.6);
 }
 
-
-/* ================= CIRCLES ================= */
-
 .wind-circle,
 .temperature-circle,
 .visibility-circle,
@@ -699,10 +656,6 @@ body {
 
     color: var(--blue);
 }
-
-
-/* ================= WIDGET ================= */
-
 .widgets-card {
 
     grid-column: 1 / 3;
@@ -832,9 +785,6 @@ body {
     color: #FFD84D;
 }
 
-
-/* ================= AIR QUALITY ================= */
-
 .air-card {
 
     min-height: 285px;
@@ -951,9 +901,6 @@ body {
 
     font-size: 10px;
 }
-
-
-/* ================= RADAR ================= */
 
 .radar-card {
 
@@ -1161,9 +1108,6 @@ body {
     cursor: pointer;
 }
 
-
-/* ================= LOADING ================= */
-
 .loading-screen {
 
     position: fixed;
@@ -1214,9 +1158,6 @@ body {
         transform: rotate(360deg);
     }
 }
-
-
-/* ================= RESPONSIVE ================= */
 
 @media (max-width: 1100px) {
 
